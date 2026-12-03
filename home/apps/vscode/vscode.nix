@@ -7,13 +7,6 @@ let
       version = "2.16.7";
       sha256 = "1krzmz2s2l4bwpvp4msjf6pwqfha11a21bpwq942lhx3zbgvh0d6";
     }
-    {
-      name = "kiro-for-vscode";
-      publisher = "kiro";
-      version = "1.5.0";
-      arch = "darwin-arm64";
-      sha256 = "1ahj2akb2my8i8aavk0b302fss4ik0q0y7k7w96g5ippc1qbyjg6";
-    }
   ];
 in
 {
@@ -39,7 +32,6 @@ in
           golang.go
           redhat.vscode-yaml
           ms-kubernetes-tools.vscode-kubernetes-tools
-          anthropic.claude-code
           ms-vscode-remote.remote-ssh
           ms-vscode.cpptools-extension-pack
           tamasfe.even-better-toml
@@ -62,7 +54,7 @@ in
         # Editor
         # Fallbacks for the Windows machine, which gets these via Settings Sync
         "editor.fontFamily" = "'B612 Mono', Consolas, monospace";
-        "editor.fontSize" = 18;
+        "editor.fontSize" = 15;
         "editor.fontWeight" = "500";
         "editor.fontLigatures" = true;
         "editor.fontVariations" = false;
