@@ -197,7 +197,8 @@
         "home-manager": "home-manager",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs",
-        "rex": "rex"
+        "rex": "rex",
+        "terraform-skill": "terraform-skill"
       }
     },
     "systems": {
@@ -213,6 +214,22 @@
         "owner": "nix-systems",
         "repo": "default",
         "type": "github"
+      }
+    },
+    "terraform-skill": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795798934,
+        "narHash": "sha256-n6SRYWRMVbuPDmsQZceJMlvynx7vYZ9x2SKh4xwbwzI=",
+        "ref": "refs/heads/main",
+        "rev": "482ba8615f2397079be727f96ee50bf9734a2c15",
+        "revCount": 15,
+        "type": "git",
+        "url": "ssh://git@github.com/alexraskin/terraform-skill"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/alexraskin/terraform-skill"
       }
     }
   },

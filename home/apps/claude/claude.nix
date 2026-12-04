@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -17,6 +18,13 @@ let
   generatedSettings = config.home.file.${settingsTarget}.source;
 
   managedKeysFile = "${claudeCfg.configDir}/.nix-managed-keys.json";
+
+  agentToolkit = pkgs.fetchFromGitHub {
+    owner = "softaworks";
+    repo = "agent-toolkit";
+    rev = "3027f20f3181758385a1bb8c022d4041dfb4de84";
+    hash = "sha256-1q4IP55kvZhJibTLJct0SSifw46lBmAQhp9nSmDzYxs=";
+  };
 
   syncSettings = pkgs.writeShellScript "claude-code-sync-settings" ''
     set -euo pipefail
@@ -94,6 +102,11 @@ in
               "/etc/ssl/certs/ca-certificates.crt"
           }
       '';
+    };
+
+    skills = {
+      humanizer = "${agentToolkit}/skills/humanizer";
+      terraform = "${inputs.terraform-skill}";
     };
 
     settings = {

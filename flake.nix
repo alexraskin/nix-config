@@ -23,6 +23,10 @@
 
     rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
     rex.inputs.nixpkgs.follows = "nixpkgs";
+
+    # Private repo: fetched over SSH by whoever runs `nix flake lock/update`.
+    terraform-skill.url = "git+ssh://git@github.com/alexraskin/terraform-skill";
+    terraform-skill.flake = false;
   };
 
   outputs =
