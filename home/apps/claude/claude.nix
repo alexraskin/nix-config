@@ -120,32 +120,6 @@ in
         pr = "false";
         sessionUrl = false;
       };
-
-      extraKnownMarketplaces = {
-        unifi-plugins.source = {
-          source = "github";
-          repo = "sirkirby/unifi-mcp";
-        };
-
-        swift-ios-skills.source = {
-          source = "github";
-          repo = "dpearson2699/swift-ios-skills";
-        };
-
-        claude-plugins-official.source = {
-          source = "github";
-          repo = "anthropics/claude-plugins-official";
-        };
-      };
-
-      enabledPlugins = {
-        "unifi-network@unifi-plugins" = true;
-
-        "swiftui-skills@swift-ios-skills" = true;
-        "swift-core-skills@swift-ios-skills" = true;
-
-        "swift-lsp@claude-plugins-official" = true;
-      };
     };
   };
 
