@@ -10,7 +10,6 @@
     ./dev.nix
   ];
 
-  # installed with 26.11; modules/nixos defaults to 25.05
   system.stateVersion = lib.mkForce "26.11";
 
   boot.loader.systemd-boot.enable = true;

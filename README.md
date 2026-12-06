@@ -1,6 +1,7 @@
 # nix-config
 
 [![CI](https://github.com/alexraskin/nix-config/actions/workflows/ci.yml/badge.svg)](https://github.com/alexraskin/nix-config/actions/workflows/ci.yml)
+[![Built with Nix](https://img.shields.io/badge/built%20with-nix-5277C3?logo=nixos&logoColor=white)](https://nixos.org)
 
 My Mac and Linux boxes, all set up from one flake: packages, apps, macOS settings, dotfiles.
 
@@ -20,16 +21,7 @@ lib/          helpers that build a Mac or NixOS system
 modules/      stuff every Mac (darwin/) or every Linux box (nixos/) gets
 hosts/        stuff only one machine gets, one folder each
 home/         my user setup, shared everywhere: packages, shell, app configs
-bin/          install script for a fresh Mac
 ```
-
-## New Mac
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/alexraskin/nix-config/main/bin/install.sh | bash
-```
-
-Installs Nix, clones this repo to `~/nix-config`, and applies it. Keep it at that path; the dotfile links point there.
 
 ## Day to day
 

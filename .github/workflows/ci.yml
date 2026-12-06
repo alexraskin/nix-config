@@ -39,9 +39,6 @@ jobs:
       - name: nixfmt
         run: git ls-files -z '*.nix' | xargs -0 nix run .#formatter.x86_64-linux -- --check
 
-      - name: shellcheck
-        run: git ls-files -z 'bin/*.sh' | xargs -0 nix run nixpkgs#shellcheck --
-
       - name: flake metadata
         run: nix flake check --no-build
   discover:

@@ -1,6 +1,3 @@
-# Intel NUC13ANHi7. Hand-written ahead of the install: the NVMe is partitioned
-# with the labels below (see hosts/morpheus/README.md), so no UUIDs are needed.
-# Compare against `nixos-generate-config --show-hardware-config` during install.
 {
   config,
   lib,

@@ -19,7 +19,6 @@ in
       location = screencapDir;
       type = "png";
 
-      # No fake drop shadow baked into window captures.
       disable-shadow = true;
     };
 

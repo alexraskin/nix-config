@@ -6,7 +6,6 @@
 }:
 let
   incoming = "/srv/media/.putio-incoming";
-  # feed name (also the /srv/media subdirectory) -> env var holding its RSS URL
   feeds = {
     movies = "PUTIO_MOVIES_RSS_URL";
     tvshows = "PUTIO_TVSHOWS_RSS_URL";
@@ -35,7 +34,6 @@ in
       after = [ "network-online.target" ];
       wants = [ "network-online.target" ];
       unitConfig.RequiresMountsFor = "/srv/media";
-      # don't let nixos-rebuild kill an in-progress download; the timer picks up the new unit next run
       restartIfChanged = false;
       environment = {
         PUTIO_DEST = "/srv/media/${name}";
@@ -50,7 +48,6 @@ in
         StateDirectory = "putio-sync/${name}";
         TimeoutStartSec = "infinity";
       };
-      # the secret holds one URL per feed; hand the right one to the script
       script = ''
         PUTIO_RSS_URL="''$${urlVar}" exec ${lib.getExe putio-sync}
       '';

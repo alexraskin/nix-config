@@ -2,10 +2,8 @@
 {
   imports = [ inputs.agenix.nixosModules.default ];
 
-  # contains WIFI_SSID=... and WIFI_PSK=...
   age.secrets.wifi-env.file = ../../secrets/wifi.env.age;
 
-  # NetworkManager's default route metrics (ethernet 100, wifi 600) keep eno1 preferred when plugged in
   networking.networkmanager.ensureProfiles = {
     environmentFiles = [ config.age.secrets.wifi-env.path ];
     profiles.home-wifi = {

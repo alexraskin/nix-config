@@ -5,11 +5,9 @@
   ...
 }:
 {
-  # serial ports (/dev/ttyUSB*) for flashing ESP32 boards over USB
   users.users.${primaryUser}.extraGroups = [ "dialout" ];
 
   home-manager.users.${primaryUser} = {
-    # headless login: aws sso login --use-device-code
     imports = [
       ../../home/apps/aws/aws.nix
       ../../home/apps/claude/claude.nix
@@ -30,8 +28,6 @@
       export XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$UID}"
     '';
 
-    # no desktop app here, so op can't use app integration; sign in with
-    # `op account add` once, then `eval $(op signin)` per shell
     home.packages = [ pkgs._1password-cli ];
 
     programs.gh = {
@@ -40,8 +36,6 @@
     };
 
     programs.mise.globalConfig = {
-      # mise otherwise builds these from source here, and there's no compiler;
-      # use the prebuilt releases instead
       settings.node.compile = false;
       settings.python.compile = false;
 

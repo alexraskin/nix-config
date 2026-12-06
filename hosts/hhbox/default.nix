@@ -7,7 +7,6 @@
     ./putio.nix
   ];
 
-  # installed with 26.05; modules/nixos defaults to 25.05
   system.stateVersion = lib.mkForce "26.05";
 
   boot.loader.systemd-boot.enable = true;

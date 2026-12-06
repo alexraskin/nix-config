@@ -49,22 +49,10 @@ let
         --cookies-from-browser chrome "$URL"
     '';
   };
-
-  fwd = pkgs.writeShellApplication {
-    name = "fwd";
-    text = ''
-      PORT="''${1:-3000}"
-
-      echo "Forwarding port $PORT to localhost:$PORT"
-
-      ssh alex@morpheus -N -L "$PORT":localhost:"$PORT"
-    '';
-  };
 in
 {
   home.packages = [
     rip
     rip-yt
-    fwd
   ];
 }

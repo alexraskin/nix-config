@@ -64,6 +64,7 @@ in
   virtualisation.oci-containers.containers = {
     plex = {
       image = "plexinc/pms-docker:latest";
+      pull = "always";
       environment = {
         PUID = "1000";
         PGID = "1000";
@@ -83,6 +84,7 @@ in
 
     prom-plex-exporter = {
       image = "ghcr.io/jsclayton/prometheus-plex-exporter:latest";
+      pull = "always";
       ports = [ "9001:9000" ];
       environmentFiles = [ envFile ];
       environment.PLEX_SERVER = "http://host.docker.internal:32400";
@@ -125,7 +127,6 @@ in
       32413
       32414
     ];
-    # the exporter reaches plex from the docker bridge
     interfaces.docker0.allowedTCPPorts = [ 32400 ];
   };
 
@@ -136,7 +137,6 @@ in
     backupService "Prune old Plex backups" plex-backup-cleanup
       "cleanup.log";
 
-  # infrastructure's gatus has a maintenance window around this time; keep them in sync
   systemd.timers.plex-backup = {
     wantedBy = [ "timers.target" ];
     timerConfig = {
