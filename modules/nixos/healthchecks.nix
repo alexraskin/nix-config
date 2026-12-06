@@ -1,6 +1,11 @@
-{ config, pkgs, ... }:
 {
-  age.secrets.healthchecks-env.file = ../../secrets/healthchecks.env.age;
+  config,
+  pkgs,
+  hostname,
+  ...
+}:
+{
+  age.secrets.healthchecks-env.file = ../../secrets/healthchecks-${hostname}.env.age;
 
   systemd.services.healthchecks-ping = {
     description = "Ping healthchecks.io";

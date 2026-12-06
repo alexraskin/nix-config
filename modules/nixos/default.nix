@@ -10,6 +10,7 @@
     ./auto-upgrade.nix
     ./home-manager.nix
     ./metrics.nix
+    ./healthchecks.nix
     inputs.figurine-shell.nixosModules.default
   ];
 

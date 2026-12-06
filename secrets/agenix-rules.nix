@@ -11,17 +11,16 @@ in
     morpheus
     hhbox
   ];
-  "healthchecks.env.age".publicKeys = [
+  "healthchecks-hhbox.env.age".publicKeys = [
     alex
-    morpheus
     hhbox
   ];
-  "morpheus-plex.env.age".publicKeys = [
+  "healthchecks-morpheus.env.age".publicKeys = [
     alex
     morpheus
     morpheus-host
   ];
-  "net-check.env.age".publicKeys = [
+  "morpheus-plex.env.age".publicKeys = [
     alex
     morpheus
     morpheus-host

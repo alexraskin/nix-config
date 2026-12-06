@@ -5,7 +5,6 @@
     ./storage.nix
     ./docker.nix
     ./plex.nix
-    ./net-check.nix
     ./rex.nix
     ./dev.nix
   ];

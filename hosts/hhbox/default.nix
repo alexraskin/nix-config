@@ -3,7 +3,6 @@
   imports = [
     ./hardware-configuration.nix
     ./wifi.nix
-    ./healthchecks.nix
     ./putio.nix
   ];
 
