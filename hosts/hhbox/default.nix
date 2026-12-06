@@ -4,6 +4,7 @@
     ./hardware-configuration.nix
     ./wifi.nix
     ./putio.nix
+    ./media.nix
   ];
 
   system.stateVersion = lib.mkForce "26.05";
@@ -50,24 +51,9 @@
     fsType = "ext4";
     options = [ "nofail" ];
   };
-  systemd.tmpfiles.rules = [
-    "d /srv/media 0755 alex users -"
-    "d /srv/media/movies 0755 alex users -"
-    "d /srv/media/tvshows 0755 alex users -"
-  ];
-
   services.plex = {
     enable = true;
     openFirewall = true;
-  };
-
-  services.syncthing = {
-    enable = true;
-    user = "alex";
-    group = "users";
-    dataDir = "/srv/media";
-    configDir = "/home/alex/.config/syncthing";
-    guiAddress = "0.0.0.0:8384";
   };
 
   nix.settings.trusted-users = [ "alex" ];

@@ -25,14 +25,23 @@ in
 {
   age.secrets.putio-env.file = ../../secrets/putio.env.age;
 
-  systemd.tmpfiles.rules = [ "d ${incoming} 0755 alex users -" ];
+  systemd.tmpfiles.rules = [ "d ${incoming} 2775 putio media -" ];
+
+  users.users.putio = {
+    isSystemUser = true;
+    group = "media";
+  };
 
   systemd.services = lib.mapAttrs' (
     name: urlVar:
     lib.nameValuePair "putio-sync-${name}" {
       description = "Download new put.io ${name} from RSS";
-      after = [ "network-online.target" ];
+      after = [
+        "network-online.target"
+        "media-migrate.service"
+      ];
       wants = [ "network-online.target" ];
+      requires = [ "media-migrate.service" ];
       unitConfig.RequiresMountsFor = "/srv/media";
       restartIfChanged = false;
       environment = {
@@ -42,8 +51,14 @@ in
       };
       serviceConfig = {
         Type = "oneshot";
-        User = "alex";
-        Group = "users";
+        User = "putio";
+        Group = "media";
+        UMask = "0002";
+        ProtectSystem = "strict";
+        ProtectHome = true;
+        ReadWritePaths = [ "/srv/media" ];
+        PrivateTmp = true;
+        NoNewPrivileges = true;
         EnvironmentFile = config.age.secrets.putio-env.path;
         StateDirectory = "putio-sync/${name}";
         TimeoutStartSec = "infinity";
