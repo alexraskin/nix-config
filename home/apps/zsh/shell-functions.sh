@@ -125,12 +125,16 @@ awsupload() {
     command aws sso login || return 1
   fi
 
-  local FILENAME=$(basename "$1")
+  # A random prefix per upload, so a later file with the same name can't
+  # replace the object behind an earlier, still-valid link.
+  local PREFIX
+  PREFIX=$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n') || return 1
+  local KEY="$PREFIX/$(basename "$1")"
 
-  command aws s3 cp "$1" "s3://$BUCKET_NAME/$FILENAME" || return 1
+  command aws s3 cp "$1" "s3://$BUCKET_NAME/$KEY" || return 1
 
   local URL
-  URL=$(command aws s3 presign "s3://$BUCKET_NAME/$FILENAME" \
+  URL=$(command aws s3 presign "s3://$BUCKET_NAME/$KEY" \
         --expires-in "$EXPIRY_SECONDS") || return 1
 
   if [[ -n "$PUBLIC_HOST" ]]; then
