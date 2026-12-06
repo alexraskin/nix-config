@@ -109,6 +109,14 @@ in
       terraform = "${inputs.terraform-skill}";
     };
 
+    # Header values expand at runtime, so the key stays out of the store.
+    # Export KAN_API_KEY (Kan → Settings → API), e.g. in ~/.zshrc.local.
+    mcpServers.kan = {
+      type = "http";
+      url = "https://mcp.kan.bn";
+      headers.Authorization = "Bearer \${KAN_API_KEY}";
+    };
+
     settings = {
       model = "opus";
       theme = "dark-daltonized";

@@ -17,6 +17,15 @@
         region = "us-east-1";
         output = "json";
       };
+
+      # Member account for Baleh (infrastructure/00-global/organization.tf).
+      "profile baleh" = {
+        sso_session = "axr";
+        sso_account_id = "509144673443";
+        sso_role_name = "AdministratorAccess";
+        region = "us-east-1";
+        output = "json";
+      };
     };
   };
 }
