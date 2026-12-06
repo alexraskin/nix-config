@@ -7,6 +7,7 @@
 }:
 let
   dataDir = "/var/lib/plexmediaserver";
+  tailscaleIp = "100.73.219.120";
   envFile = config.age.secrets.plex-env.path;
 
   runtimeInputs = with pkgs; [
@@ -91,7 +92,9 @@ in
     prom-plex-exporter = {
       image = "ghcr.io/jsclayton/prometheus-plex-exporter:latest";
       pull = "always";
-      ports = [ "9001:9000" ];
+      # Docker's DNAT bypasses the host firewall, so bind to the tailnet
+      # address instead of all interfaces; Prometheus scrapes over Tailscale.
+      ports = [ "${tailscaleIp}:9001:9000" ];
       environmentFiles = [ envFile ];
       environment.PLEX_SERVER = "http://host.docker.internal:32400";
       dependsOn = [ "plex" ];
@@ -102,6 +105,9 @@ in
   systemd.services.docker-plex.unitConfig.RequiresMountsFor = [ "/mnt/media/Media" ];
 
   systemd.services.docker-prom-plex-exporter = {
+    # the bind address only exists once Tailscale is up
+    after = [ "tailscale-online.service" ];
+    requires = [ "tailscale-online.service" ];
     unitConfig.StartLimitIntervalSec = 0;
     serviceConfig.RestartSec = "15s";
   };
@@ -124,7 +130,6 @@ in
       32400 # plex
       8324 # plex companion
       32469 # dlna
-      9001 # prom-plex-exporter
     ];
     allowedUDPPorts = [
       1900 # dlna
