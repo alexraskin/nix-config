@@ -1,7 +1,8 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
   home.packages = with pkgs; [
     age
+    inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
     curl
     wget
     htop
