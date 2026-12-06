@@ -36,12 +36,8 @@ in
     name: urlVar:
     lib.nameValuePair "putio-sync-${name}" {
       description = "Download new put.io ${name} from RSS";
-      after = [
-        "network-online.target"
-        "media-migrate.service"
-      ];
+      after = [ "network-online.target" ];
       wants = [ "network-online.target" ];
-      requires = [ "media-migrate.service" ];
       unitConfig.RequiresMountsFor = "/srv/media";
       restartIfChanged = false;
       environment = {
