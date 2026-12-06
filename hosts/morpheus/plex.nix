@@ -32,7 +32,7 @@ let
     text = builtins.readFile ./plex-backup-cleanup.sh;
   };
 
-  backupService = description: exe: log: {
+  backupService = description: exe: {
     inherit description;
     unitConfig.RequiresMountsFor = "/mnt/plex_backup";
     restartIfChanged = false;
@@ -41,13 +41,19 @@ let
       PLEX_UNIT = "docker-plex.service";
       EXPORTER_UNIT = "docker-prom-plex-exporter.service";
       BACKUP_DIR = "/mnt/plex_backup";
-      BACKUP_LOG = "/mnt/plex_backup/${log}";
     };
     serviceConfig = {
       Type = "oneshot";
       EnvironmentFile = envFile;
       ExecStart = lib.getExe exe;
       TimeoutStartSec = "4h";
+      # Runs as root (it stops/starts Plex), so if a planted symlink on the
+      # share is ever followed, the write can only land on the share itself.
+      ProtectSystem = "strict";
+      ReadWritePaths = [ "/mnt/plex_backup" ];
+      ProtectHome = true;
+      PrivateTmp = true;
+      NoNewPrivileges = true;
     };
   };
 in
@@ -130,12 +136,8 @@ in
     interfaces.docker0.allowedTCPPorts = [ 32400 ];
   };
 
-  systemd.services.plex-backup =
-    backupService "Back up the Plex library to the NAS" plex-backup
-      "backup.log";
-  systemd.services.plex-backup-cleanup =
-    backupService "Prune old Plex backups" plex-backup-cleanup
-      "cleanup.log";
+  systemd.services.plex-backup = backupService "Back up the Plex library to the NAS" plex-backup;
+  systemd.services.plex-backup-cleanup = backupService "Prune old Plex backups" plex-backup-cleanup;
 
   systemd.timers.plex-backup = {
     wantedBy = [ "timers.target" ];

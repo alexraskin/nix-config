@@ -1,10 +1,10 @@
 # Keeps the newest $keep Plex backups on the NAS.
-# Env: BACKUP_DIR BACKUP_LOG DISCORD_WEBHOOK
+# Env: BACKUP_DIR DISCORD_WEBHOOK
 
 keep=5
 
 log() {
-  echo "$(date '+%Y-%b-%d at %k:%M:%S') :: $*" | tee -a "$BACKUP_LOG"
+  echo "$*"
 }
 
 send_discord() {
@@ -17,7 +17,7 @@ send_discord() {
           \"color\": $color,
           \"timestamp\": \"$(date -u +%Y-%m-%dT%H:%M:%S.000Z)\",
           \"footer\": {\"text\": \"$(hostname)\"}
-        }]}" >>"$BACKUP_LOG" 2>&1 || true
+        }]}" || true
 }
 
 if [[ ! -d $BACKUP_DIR ]]; then
@@ -26,7 +26,10 @@ if [[ ! -d $BACKUP_DIR ]]; then
   exit 1
 fi
 
-mapfile -t backups < <(find "$BACKUP_DIR" -maxdepth 1 -name 'buplex-*.tar.gz' | sort)
+# leftovers from interrupted backups
+find "$BACKUP_DIR" -maxdepth 1 -type f -name '.buplex-*.tmp' -mmin +1440 -delete
+
+mapfile -t backups < <(find "$BACKUP_DIR" -maxdepth 1 -type f -name 'buplex-*.tar.gz' | sort)
 total=${#backups[@]}
 
 if ((total > keep)); then

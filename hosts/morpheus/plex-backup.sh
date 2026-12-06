@@ -1,8 +1,8 @@
 # Stops Plex, tars its library (minus Cache) to the NAS, starts it again.
-# Env: PLEX_DATA_DIR PLEX_UNIT EXPORTER_UNIT BACKUP_DIR BACKUP_LOG DISCORD_WEBHOOK
+# Env: PLEX_DATA_DIR PLEX_UNIT EXPORTER_UNIT BACKUP_DIR DISCORD_WEBHOOK
 
 log() {
-  echo "$(date '+%Y-%b-%d at %k:%M:%S') :: $*" | tee -a "$BACKUP_LOG"
+  echo "$*"
 }
 
 send_discord() {
@@ -15,7 +15,7 @@ send_discord() {
           \"color\": $color,
           \"timestamp\": \"$(date -u +%Y-%m-%dT%H:%M:%S.000Z)\",
           \"footer\": {\"text\": \"$(hostname)\"}
-        }]}" >>"$BACKUP_LOG" 2>&1 || true
+        }]}" || true
 }
 
 # Stopping Plex also stops the exporter (it Requires Plex), so every
@@ -35,7 +35,7 @@ start_plex_and_exporter() {
 fail() {
   log "ERROR: $1"
   send_discord "Failed" "$1" 15548997
-  start_plex_and_exporter >>"$BACKUP_LOG" 2>&1 || true
+  start_plex_and_exporter || true
   exit 1
 }
 
@@ -76,16 +76,23 @@ wait_for_plex_idle
 
 log "Starting Backup."
 log "Stopping Plex container."
-systemctl stop "$PLEX_UNIT" >>"$BACKUP_LOG" 2>&1 || fail "Failed to stop Plex container"
+systemctl stop "$PLEX_UNIT" || fail "Failed to stop Plex container"
 
 cd "$plex_dir" || fail "Failed to access Plex directory"
 backup_file="$BACKUP_DIR/buplex-$(date '+%Y-%m(%b)-%d_%khr_%Mmin').tar.gz"
 backup_file=${backup_file// /}
-tar cz --exclude='Cache' -f "$backup_file" . >>"$BACKUP_LOG" 2>&1 || fail "Tar backup failed"
+# Other NAS writers could plant symlinks, so never open a predictable path:
+# write to a fresh random name with O_EXCL (noclobber), then rename into place.
+tmp=$(mktemp -u -p "$BACKUP_DIR" .buplex-XXXXXXXXXXXX.tmp)
+if ! (set -o noclobber && tar cz --exclude='Cache' -f - . >"$tmp"); then
+  rm -f -- "$tmp"
+  fail "Tar backup failed"
+fi
+mv -T -- "$tmp" "$backup_file" || fail "Failed to move backup into place"
 backup_size=$(du -h "$backup_file" | cut -f1)
 
 log "Starting Plex container."
-start_plex_and_exporter >>"$BACKUP_LOG" 2>&1 || fail "Failed to start Plex container"
+start_plex_and_exporter || fail "Failed to start Plex container"
 
 log "Backup Completed."
 send_discord "Success" "Backup completed successfully\\nSize: $backup_size" 5763719
