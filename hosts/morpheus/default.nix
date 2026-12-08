@@ -7,6 +7,7 @@
     ./plex.nix
     ./rex.nix
     ./dev.nix
+    ./aws-emulator.nix
   ];
 
   system.stateVersion = lib.mkForce "26.11";

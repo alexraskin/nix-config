@@ -24,6 +24,10 @@
     rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
     rex.inputs.nixpkgs.follows = "nixpkgs";
 
+    aws-emulator.url = "github:olafkfreund/nix-aws-emulator";
+    aws-emulator.inputs.nixpkgs.follows = "nixpkgs";
+    aws-emulator.inputs.home-manager.follows = "home-manager";
+
     # Private repo: fetched over SSH by whoever runs `nix flake lock/update`.
     terraform-skill.url = "git+ssh://git@github.com/alexraskin/terraform-skill";
     terraform-skill.flake = false;
