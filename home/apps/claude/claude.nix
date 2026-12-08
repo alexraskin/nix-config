@@ -26,6 +26,20 @@ let
     hash = "sha256-1q4IP55kvZhJibTLJct0SSifw46lBmAQhp9nSmDzYxs=";
   };
 
+  anthropicSkills = pkgs.fetchFromGitHub {
+    owner = "anthropics";
+    repo = "skills";
+    rev = "c82f95bc9d46711013adb11f692bcd915f559ce0";
+    hash = "sha256-nRGOpLtU+chTbXIm5j9nKTLWFhGz4I16NF3f0GAZibU=";
+  };
+
+  ponytail = pkgs.fetchFromGitHub {
+    owner = "dietrichgebert";
+    repo = "ponytail";
+    rev = "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10";
+    hash = "sha256-5m6JW3U6EMYUg4YVLh7nRRTWGY3shrFQ0wK0bediVFc=";
+  };
+
   syncSettings = pkgs.writeShellScript "claude-code-sync-settings" ''
     set -euo pipefail
     PATH=${
@@ -105,9 +119,18 @@ in
     };
 
     skills = {
+      frontend-design = "${anthropicSkills}/skills/frontend-design";
       humanizer = "${agentToolkit}/skills/humanizer";
       terraform = "${inputs.terraform-skill}";
-    };
+    }
+    // lib.genAttrs [
+      "ponytail"
+      "ponytail-audit"
+      "ponytail-debt"
+      "ponytail-gain"
+      "ponytail-help"
+      "ponytail-review"
+    ] (name: "${ponytail}/skills/${name}");
 
     settings = {
       model = "opus";
