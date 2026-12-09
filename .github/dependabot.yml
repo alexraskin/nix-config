@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+    commit-message:
+      prefix: ci
+    groups:
+      # Minor and patch bumps land as one PR that dependabot-automerge.yml
+      # merges once CI passes. Major bumps each get their own PR for review.
+      minor-patch:
+        update-types: [minor, patch]

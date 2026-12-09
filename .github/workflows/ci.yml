@@ -6,12 +6,12 @@ on:
     paths:
       - '**.nix'
       - 'flake.lock'
-      - '.github/workflows/ci.yml'
+      - '.github/workflows/**'
   pull_request:
     paths:
       - '**.nix'
       - 'flake.lock'
-      - '.github/workflows/ci.yml'
+      - '.github/workflows/**'
   workflow_dispatch:
 
 concurrency:
@@ -26,8 +26,8 @@ jobs:
     name: lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
 
       - name: nixfmt
         run: git ls-files -z '*.nix' | xargs -0 nix run .#formatter.x86_64-linux -- --check
@@ -41,8 +41,8 @@ jobs:
       darwin: ${{ steps.hosts.outputs.darwin }}
       nixos: ${{ steps.hosts.outputs.nixos }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
 
       - id: hosts
         run: |
@@ -62,8 +62,8 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.discover.outputs.darwin) }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
 
       - name: instantiate system
         run: nix eval --raw .#darwinConfigurations.${{ matrix.host }}.config.system.build.toplevel.drvPath
@@ -78,8 +78,8 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.discover.outputs.darwin) }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
       - name: build system closure
         run: nix build --print-build-logs .#darwinConfigurations.${{ matrix.host }}.config.system.build.toplevel
 
@@ -93,8 +93,8 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.discover.outputs.nixos) }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
 
       - name: build system closure
         run: nix build --print-build-logs .#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel
