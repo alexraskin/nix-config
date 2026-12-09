@@ -26,15 +26,6 @@
         region = "us-east-1";
         output = "json";
       };
-
-      # Member account for netwx (infrastructure/00-global/organization.tf).
-      "profile netwx" = {
-        sso_session = "axr";
-        sso_account_id = "935557959838";
-        sso_role_name = "AdministratorAccess";
-        region = "us-east-1";
-        output = "json";
-      };
     };
   };
 }
