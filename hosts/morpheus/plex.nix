@@ -70,7 +70,7 @@ in
 
   virtualisation.oci-containers.containers = {
     plex = {
-      image = "plexinc/pms-docker:latest";
+      image = "plexinc/pms-docker:1.43.6.11212-fa660d0cd@sha256:78be67b5a53da4ca21c9c78614486b9e54a39715f2c4eb558b451c7ff49e02ff";
       pull = "always";
       environment = {
         PUID = "1000";
