@@ -19,11 +19,11 @@ let
 
   managedKeysFile = "${claudeCfg.configDir}/.nix-managed-keys.json";
 
-  agentToolkit = pkgs.fetchFromGitHub {
-    owner = "softaworks";
-    repo = "agent-toolkit";
-    rev = "3027f20f3181758385a1bb8c022d4041dfb4de84";
-    hash = "sha256-1q4IP55kvZhJibTLJct0SSifw46lBmAQhp9nSmDzYxs=";
+  mySkills = pkgs.fetchFromGitHub {
+    owner = "alexraskin";
+    repo = "skills";
+    rev = "f993d7d08838380bc6196b56391fc23c41847628";
+    hash = "sha256-7nHDzJ1jc1FqZqtx1W8aRJrXK+Cti2/jMkd/4a6qOkY=";
   };
 
   anthropicSkills = pkgs.fetchFromGitHub {
@@ -39,6 +39,102 @@ let
     rev = "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10";
     hash = "sha256-5m6JW3U6EMYUg4YVLh7nRRTWGY3shrFQ0wK0bediVFc=";
   };
+
+  mattpocockSkills = pkgs.fetchFromGitHub {
+    owner = "mattpocock";
+    repo = "skills";
+    rev = "1fffdf0c54d934d4cde43044cdf7477ec5284dfd";
+    hash = "sha256-vgoOSkP9+dSqy/O9tmJw2JdtFRptEvM0/tXEK9A6J68=";
+  };
+
+  # Upstream groups skills into category directories; map category -> names.
+  mattpocockSkillSet = {
+    engineering = [
+      "ask-matt"
+      "code-review"
+      "codebase-design"
+      "diagnosing-bugs"
+      "domain-modeling"
+      "grill-with-docs"
+      "implement"
+      "implement-spec"
+      "improve-codebase-architecture"
+      "pr"
+      "prototype"
+      "research"
+      "retro"
+      "setup-matt-pocock-skills"
+      "tdd"
+      "to-spec"
+      "to-tickets"
+      "triage"
+      "wayfinder"
+      "wizard"
+    ];
+    in-progress = [
+      "chief-of-staff"
+      "claude-handoff"
+      "loop-me"
+      "setup-ts-deep-modules"
+      "software-factory"
+      "writing-beats"
+      "writing-fragments"
+      "writing-shape"
+    ];
+    misc = [
+      "git-guardrails-claude-code"
+      "migrate-to-shoehorn"
+      "scaffold-exercises"
+      "setup-pre-commit"
+    ];
+    productivity = [
+      "grill-me"
+      "grilling"
+      "handoff"
+      "teach"
+      "to-questionnaire"
+      "wait-what"
+      "writing-for-agents"
+    ];
+  };
+
+  awsAgentToolkit = pkgs.fetchFromGitHub {
+    owner = "aws";
+    repo = "agent-toolkit-for-aws";
+    rev = "02982ec6063a56d1f52583273da36a47d846c291";
+    hash = "sha256-YJOMBsDmpAvUGrTLFLPPAQmR3ebd4/StBZhsPNyiDog=";
+  };
+
+  awsCoreSkills = [
+    "amazon-bedrock"
+    "aws-ai-ml"
+    "aws-amplify"
+    "aws-auth"
+    "aws-billing-and-cost-management"
+    "aws-cdk"
+    "aws-cdk-blocks"
+    "aws-cloudformation"
+    "aws-compute"
+    "aws-containers"
+    "aws-database"
+    "aws-deployment"
+    "aws-emulator"
+    "aws-iam"
+    "aws-investigation"
+    "aws-messaging-and-streaming"
+    "aws-networking"
+    "aws-observability"
+    "aws-sdk-js-v3-usage"
+    "aws-sdk-python-usage"
+    "aws-sdk-swift-usage"
+    "aws-secrets-manager"
+    "aws-security"
+    "aws-serverless"
+    "aws-storage"
+    "aws-well-architected-review"
+    "launch-with-aws"
+    "signing-in-to-aws"
+  ];
 
   syncSettings = pkgs.writeShellScript "claude-code-sync-settings" ''
     set -euo pipefail
@@ -120,9 +216,15 @@ in
 
     skills = {
       frontend-design = "${anthropicSkills}/skills/frontend-design";
-      humanizer = "${agentToolkit}/skills/humanizer";
-      terraform = "${inputs.terraform-skill}";
     }
+    // lib.genAttrs [
+      "agent-md-refactor"
+      "be-ambitious"
+      "be-delusional"
+      "humanizer"
+      "terraform"
+      "unslop"
+    ] (name: "${mySkills}/skills/${name}")
     // lib.genAttrs [
       "ponytail"
       "ponytail-audit"
@@ -130,7 +232,11 @@ in
       "ponytail-gain"
       "ponytail-help"
       "ponytail-review"
-    ] (name: "${ponytail}/skills/${name}");
+    ] (name: "${ponytail}/skills/${name}")
+    // lib.concatMapAttrs (
+      category: names: lib.genAttrs names (name: "${mattpocockSkills}/skills/${category}/${name}")
+    ) mattpocockSkillSet
+    // lib.genAttrs awsCoreSkills (name: "${awsAgentToolkit}/plugins/aws-core/skills/${name}");
 
     settings = {
       model = "opus";

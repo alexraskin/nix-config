@@ -21,13 +21,6 @@ concurrency:
 permissions:
   contents: read
 
-# terraform-skill is a private flake input fetched over git+ssh. Runners have no
-# SSH key, so git rewrites that URL to HTTPS with a read-only fine-grained PAT.
-env:
-  GIT_CONFIG_COUNT: 1
-  GIT_CONFIG_KEY_0: url.https://x-access-token:${{ secrets.TERRAFORM_SKILL_TOKEN }}@github.com/alexraskin/terraform-skill.insteadOf
-  GIT_CONFIG_VALUE_0: ssh://git@github.com/alexraskin/terraform-skill
-
 jobs:
   lint:
     name: lint
