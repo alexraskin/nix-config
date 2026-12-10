@@ -18,10 +18,10 @@ in
   # AWS ships a new build. Signature verified against the pinned AWS key
   # (98BCF336A3BE53B734E967C52E5BF49BD940F624). Drop once the flake catches up.
   services.aws-emulator.package = pkgs.aws-emulator.overrideAttrs {
-    version = "1.0.1169";
+    version = "1.0.1172";
     src = pkgs.fetchurl {
       url = "https://downloads.aws.com/aws-emulator/packages/aws-emulator/LTS/latest/aws-emulator_amd64.deb";
-      hash = "sha256-KBg5y8dm0AiFB27hj9GGxnPYP5oynIxC298DtW7MCAc=";
+      hash = "sha256-vh1TqaoiBAjUxgqvO6UL4xtUQjTii/FFVluwQl9ynqk=";
     };
   };
 
