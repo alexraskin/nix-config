@@ -232,11 +232,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797002259,
-        "narHash": "sha256-+mSaQzWACGhCXsDcvSoJcxb8g2FVF+N2JYjV0PSyvUo=",
+        "lastModified": 1797003055,
+        "narHash": "sha256-RxoMy+ycLdU3j07eB24KsAN/u4yX4trDBE/JLMePGCw=",
         "owner": "alexraskin",
         "repo": "s1m",
-        "rev": "bb8d7c00187a18f1bd7db5b4c175c6bea681d081",
+        "rev": "79cc685980dd4547581a22d4b196b2a61c3133db",
         "type": "github"
       },
       "original": {
