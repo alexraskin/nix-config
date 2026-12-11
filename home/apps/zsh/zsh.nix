@@ -20,7 +20,8 @@ let
     c = "claude";
 
     nix-switch = "sudo ${rebuild} switch --flake ${flake}";
-    hm-switch = "\"$(nix build --no-link --print-out-paths '${hmPackage}')/activate\"";
+    nix-update = "nix flake update --flake ${cfgDir}";
+    hm-switch ="\"$(nix build --no-link --print-out-paths '${hmPackage}')/activate\"";
 
     g = "git";
     gst = "git status";
