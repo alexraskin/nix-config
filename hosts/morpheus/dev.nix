@@ -13,6 +13,7 @@
       ../../home/apps/claude/claude.nix
       ../../home/apps/codex/codex.nix
       ../../home/apps/gnupg/gnupg.nix
+      ../../home/apps/s1m/s1m.nix
     ];
 
     programs.git.settings = {
@@ -40,11 +41,6 @@
       settings.python.compile = false;
 
       tools.helm = "3";
-
-      # s1m isn't in the mise registry; the alias gives it a short name.
-      tool_alias.s1m = "github:alexraskin/s1m";
-      tools.s1m = "latest";
-      settings.minimum_release_age_excludes = [ "s1m" ];
     };
   };
 }

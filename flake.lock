@@ -221,7 +221,28 @@
         "home-manager": "home-manager",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs",
-        "rex": "rex"
+        "rex": "rex",
+        "s1m": "s1m"
+      }
+    },
+    "s1m": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796991488,
+        "narHash": "sha256-yatwxGAA2kNumUXZJA5Zze905pFJx3ctIjUhzcNw3Fc=",
+        "owner": "alexraskin",
+        "repo": "s1m",
+        "rev": "4d8e5b1bb26f08ccb97cd96f5992002be020cb8a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "alexraskin",
+        "repo": "s1m",
+        "type": "github"
       }
     },
     "systems": {

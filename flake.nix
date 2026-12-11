@@ -27,6 +27,9 @@
     aws-emulator.url = "github:olafkfreund/nix-aws-emulator";
     aws-emulator.inputs.nixpkgs.follows = "nixpkgs";
     aws-emulator.inputs.home-manager.follows = "home-manager";
+
+    s1m.url = "github:alexraskin/s1m";
+    s1m.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =

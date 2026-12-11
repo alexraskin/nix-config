@@ -12,6 +12,7 @@
     ./mise/mise.nix
     ./rex/rex.nix
     ./rift/rift.nix
+    ./s1m/s1m.nix
     ./vscode/vscode.nix
     ./zsh/zsh.nix
   ];
