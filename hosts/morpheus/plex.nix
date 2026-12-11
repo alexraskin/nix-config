@@ -108,6 +108,11 @@ in
     # the bind address only exists once Tailscale is up
     after = [ "tailscale-online.service" ];
     requires = [ "tailscale-online.service" ];
+    # dependsOn only orders on container start; wait until Plex actually answers
+    preStart = ''
+      ${pkgs.coreutils}/bin/timeout 60 ${pkgs.bash}/bin/sh -c \
+        'until ${pkgs.curl}/bin/curl -sf -o /dev/null http://127.0.0.1:32400/identity; do sleep 1; done'
+    '';
     unitConfig.StartLimitIntervalSec = 0;
     serviceConfig.RestartSec = "15s";
   };
