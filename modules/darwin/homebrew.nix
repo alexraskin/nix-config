@@ -50,6 +50,7 @@
       "wifiman"
       "obsidian"
       "macusb"
+      "alexraskin/tap/s1m"
     ];
     brews = [
       "mas"
@@ -69,6 +70,10 @@
     taps = [
       {
         name = "acsandmann/tap";
+        trusted = true;
+      }
+      {
+        name = "alexraskin/tap";
         trusted = true;
       }
     ];
