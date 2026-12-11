@@ -13,7 +13,7 @@
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    backupFileExtension = "mise-bak";
+    backupFileExtension = "hm-bak";
     users.${primaryUser}.imports = [ ../../home ];
     extraSpecialArgs = {
       inherit
