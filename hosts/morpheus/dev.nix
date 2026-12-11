@@ -44,6 +44,7 @@
       # s1m isn't in the mise registry; the alias gives it a short name.
       tool_alias.s1m = "github:alexraskin/s1m";
       tools.s1m = "latest";
+      settings.minimum_release_age_excludes = [ "s1m" ];
     };
   };
 }
