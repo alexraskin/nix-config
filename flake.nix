@@ -30,6 +30,9 @@
 
     s1m.url = "github:alexraskin/s1m";
     s1m.inputs.nixpkgs.follows = "nixpkgs";
+
+    pog.url = "github:jpetrucciani/pog";
+    pog.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =

@@ -1,5 +1,45 @@
-{ ... }:
+{ pkgs, ... }:
+let
+  inherit (pkgs.pog) pog _;
+  awsRegionFlag = _.flags.aws.region;
+
+  aws_id = pog {
+    name = "aws_id";
+    description = "a quick and easy way to get your AWS account ID";
+    flags = [ awsRegionFlag ];
+    script = ''
+      ${_.aws} sts get-caller-identity --query Account --output text --region "$region"
+    '';
+  };
+
+  ecr_login = pog {
+    name = "ecr_login";
+    description = "a quick helper script to facilitate login to AWS ECR";
+    flags = [ awsRegionFlag ];
+    script = ''
+      account=$(${_.aws} sts get-caller-identity --query Account --output text --region "$region")
+      ${_.aws} ecr get-login-password --region "$region" |
+        ${_.d} login --username AWS --password-stdin "$account.dkr.ecr.$region.amazonaws.com"
+    '';
+  };
+
+  ecr_login_public = pog {
+    name = "ecr_login_public";
+    description = "a quick helper script to facilitate login to AWS public ECR";
+    flags = [ awsRegionFlag ];
+    script = ''
+      ${_.aws} ecr-public get-login-password --region "$region" |
+        ${_.d} login --username AWS --password-stdin public.ecr.aws
+    '';
+  };
+in
 {
+  home.packages = [
+    aws_id
+    ecr_login
+    ecr_login_public
+  ];
+
   programs.awscli = {
     enable = true;
 

@@ -1,6 +1,5 @@
 { currentSystemName, ... }:
 {
-  # flake.lock is bumped weekly by .github/workflows/update-flake.yml, after CI builds it
   system.autoUpgrade = {
     enable = true;
     flake = "github:alexraskin/nix-config#${currentSystemName}";
