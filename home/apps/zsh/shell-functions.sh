@@ -112,14 +112,13 @@ awsupload() {
     return 1
   fi
 
-  local BUCKET_NAME=assets-raskin-private
+  local BUCKET_NAME=assets-raskin-private-eu-088966585880-eu-central-1-an
   local PUBLIC_HOST=            # e.g. download.example.com; blank keeps the S3 host
 
   # Must match the bucket's actual region: a presigned URL signed for the wrong
-  # one comes back as PermanentRedirect. Exported so the CLI uses it too rather
-  # than falling back to ~/.aws/config.
-  local -x AWS_DEFAULT_REGION=us-west-2
-  local REGION="$AWS_DEFAULT_REGION"
+  # one comes back as PermanentRedirect. Passed as --region because it beats
+  # AWS_REGION, AWS_DEFAULT_REGION and ~/.aws/config alike.
+  local REGION=eu-central-1
 
   if ! command aws sts get-caller-identity >/dev/null 2>&1; then
     command aws sso login || return 1
@@ -131,11 +130,11 @@ awsupload() {
   PREFIX=$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n') || return 1
   local KEY="$PREFIX/$(basename "$1")"
 
-  command aws s3 cp "$1" "s3://$BUCKET_NAME/$KEY" || return 1
+  command aws s3 cp --region "$REGION" "$1" "s3://$BUCKET_NAME/$KEY" || return 1
 
   local URL
   URL=$(command aws s3 presign "s3://$BUCKET_NAME/$KEY" \
-        --expires-in "$EXPIRY_SECONDS") || return 1
+        --region "$REGION" --expires-in "$EXPIRY_SECONDS") || return 1
 
   if [[ -n "$PUBLIC_HOST" ]]; then
     echo "${URL/$BUCKET_NAME.s3.$REGION.amazonaws.com/$PUBLIC_HOST}"
