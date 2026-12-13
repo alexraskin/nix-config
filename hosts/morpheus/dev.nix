@@ -29,7 +29,10 @@
       export XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$UID}"
     '';
 
-    home.packages = [ pkgs._1password-cli ];
+    home.packages = [
+      pkgs._1password-cli
+      pkgs.python3
+    ];
 
     programs.gh = {
       enable = true;
