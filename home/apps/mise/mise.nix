@@ -12,6 +12,7 @@
       };
 
       tools.node = "lts";
+      tools.go = "1.27";
       tools.uv = "latest";
       tools.k9s = "latest";
       tools.flux2 = "latest";
