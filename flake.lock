@@ -305,11 +305,11 @@
     },
     "skills": {
       "locked": {
-        "lastModified": 1797474808,
-        "narHash": "sha256-2qxV3KS5ZUv/esoLzLh5Di2rpb6u86sPd7+rnyjSN3o=",
+        "lastModified": 1797475552,
+        "narHash": "sha256-Ij1HBAhFqu68SHIhF3x3uc98HJ+Cm9phqwyXJWYTp1g=",
         "owner": "alexraskin",
         "repo": "skills",
-        "rev": "839317a1866fbc4cddd3731bbe150cd5d881ee47",
+        "rev": "487907e3fdc12c6322f95b3990d8e1aea2297d0d",
         "type": "github"
       },
       "original": {
