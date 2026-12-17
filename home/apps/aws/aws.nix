@@ -35,6 +35,7 @@ let
 in
 {
   home.packages = [
+    pkgs.ssm-session-manager-plugin
     aws_id
     ecr_login
     ecr_login_public

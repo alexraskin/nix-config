@@ -4,5 +4,8 @@
     ./nix.nix
   ];
 
-  nixpkgs.overlays = [ inputs.pog.overlays.default ];
+  nixpkgs.overlays = [
+    inputs.pog.overlays.default
+    (import ../../overlays/ssm-session-manager-plugin.nix)
+  ];
 }
