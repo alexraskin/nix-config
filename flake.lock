@@ -279,7 +279,8 @@
         "nixpkgs": "nixpkgs",
         "pog": "pog",
         "rex": "rex",
-        "s1m": "s1m"
+        "s1m": "s1m",
+        "skills": "skills"
       }
     },
     "s1m": {
@@ -299,6 +300,21 @@
       "original": {
         "owner": "alexraskin",
         "repo": "s1m",
+        "type": "github"
+      }
+    },
+    "skills": {
+      "locked": {
+        "lastModified": 1797474808,
+        "narHash": "sha256-2qxV3KS5ZUv/esoLzLh5Di2rpb6u86sPd7+rnyjSN3o=",
+        "owner": "alexraskin",
+        "repo": "skills",
+        "rev": "839317a1866fbc4cddd3731bbe150cd5d881ee47",
+        "type": "github"
+      },
+      "original": {
+        "owner": "alexraskin",
+        "repo": "skills",
         "type": "github"
       }
     },

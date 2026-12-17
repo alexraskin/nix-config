@@ -19,13 +19,6 @@ let
 
   managedKeysFile = "${claudeCfg.configDir}/.nix-managed-keys.json";
 
-  mySkills = pkgs.fetchFromGitHub {
-    owner = "alexraskin";
-    repo = "skills";
-    rev = "f993d7d08838380bc6196b56391fc23c41847628";
-    hash = "sha256-7nHDzJ1jc1FqZqtx1W8aRJrXK+Cti2/jMkd/4a6qOkY=";
-  };
-
   anthropicSkills = pkgs.fetchFromGitHub {
     owner = "anthropics";
     repo = "skills";
@@ -217,14 +210,7 @@ in
     skills = {
       frontend-design = "${anthropicSkills}/skills/frontend-design";
     }
-    // lib.genAttrs [
-      "agent-md-refactor"
-      "be-ambitious"
-      "be-delusional"
-      "humanizer"
-      "terraform"
-      "unslop"
-    ] (name: "${mySkills}/skills/${name}")
+    // inputs.skills.skills
     // lib.genAttrs [
       "ponytail"
       "ponytail-audit"

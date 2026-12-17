@@ -33,6 +33,8 @@
 
     pog.url = "github:jpetrucciani/pog";
     pog.inputs.nixpkgs.follows = "nixpkgs";
+
+    skills.url = "github:alexraskin/skills";
   };
 
   outputs =
