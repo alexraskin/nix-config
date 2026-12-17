@@ -41,6 +41,8 @@ in
     ecr_login_public
   ];
 
+  home.shellAliases.ssm = "aws ssm start-session --target";
+
   programs.awscli = {
     enable = true;
 
