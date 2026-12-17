@@ -17,6 +17,7 @@
   programs.figurine.enable = true;
 
   networking.hostName = hostname;
+  networking.timeServers = [ "time.aws.com" ];
 
   programs.zsh.enable = true;
 
