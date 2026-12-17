@@ -15,10 +15,11 @@
 
   system.primaryUser = primaryUser;
 
-  # nix-darwin has no NTP option; systemsetup writes /etc/ntp.conf for timed.
   system.activationScripts.postActivation.text = ''
-    /usr/sbin/systemsetup -setnetworktimeserver time.aws.com >/dev/null
-    /usr/sbin/systemsetup -setusingnetworktime on >/dev/null
+    {
+      /usr/sbin/systemsetup -setnetworktimeserver time.aws.com
+      /usr/sbin/systemsetup -setusingnetworktime on
+    } 2>&1 >/dev/null | { grep -v 'InternetServices.m' >&2 || true; }
   '';
 
   programs.zsh.enable = true;
