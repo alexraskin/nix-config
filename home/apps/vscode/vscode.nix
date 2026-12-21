@@ -12,7 +12,13 @@ in
 {
   programs.vscode = {
     enable = true;
-    package = pkgs.vscode;
+    # Upstream's zip ships node-compile-cache files as 0600, which leaves them root-only in the
+    # store and breaks copyApps' rsync. Make everything world-readable.
+    package = pkgs.vscode.overrideAttrs (old: {
+      postFixup = (old.postFixup or "") + ''
+        chmod -R a+rX "$out"
+      '';
+    });
 
     mutableExtensionsDir = true;
     profiles.default = {
@@ -146,7 +152,4 @@ in
       };
     };
   };
-
-  home.file."Applications/Visual Studio Code.app".source =
-    "${pkgs.vscode}/Applications/Visual Studio Code.app";
 }

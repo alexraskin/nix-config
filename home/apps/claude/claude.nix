@@ -129,6 +129,22 @@ let
     "signing-in-to-aws"
   ];
 
+  unifiMcp = pkgs.writeShellApplication {
+    name = "unifi-mcp";
+    runtimeInputs = [ pkgs.uv ];
+    text = ''
+      UNIFI_API_KEY="$(op read "''${UNIFI_API_KEY_REF:-op://Private/UniFi API Key/credential}")"
+      export UNIFI_API_KEY
+      export UNIFI_API_TYPE=local
+      export UNIFI_LOCAL_HOST=10.0.54.1
+      # Pinned to the console's self-signed cert; re-fetch it if the console regenerates it.
+      export UNIFI_LOCAL_CA_FILE=${./unifi-console.pem}
+      export UNIFI_LOCAL_TLS_SERVER_NAME=unifi.local
+      export UNIFI_READ_ONLY="''${UNIFI_READ_ONLY:-false}"
+      exec uvx unifi-mcp-server@0.14.0
+    '';
+  };
+
   syncSettings = pkgs.writeShellScript "claude-code-sync-settings" ''
     set -euo pipefail
     PATH=${
@@ -223,6 +239,20 @@ in
       category: names: lib.genAttrs names (name: "${mattpocockSkills}/skills/${category}/${name}")
     ) mattpocockSkillSet
     // lib.genAttrs awsCoreSkills (name: "${awsAgentToolkit}/plugins/aws-core/skills/${name}");
+
+    mcpServers = {
+      unifi = {
+        type = "stdio";
+        command = lib.getExe unifiMcp;
+      };
+    }
+    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+      openboard = {
+        type = "stdio";
+        command = "${pkgs.openboard}/bin/openboard";
+        args = [ "mcp" ];
+      };
+    };
 
     settings = {
       model = "opus";

@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ pkgs, lib, inputs, ... }:
 {
   home.packages = with pkgs; [
     age
@@ -13,5 +13,6 @@
     mise
     yt-dlp
     ffmpeg
-  ];
+  ]
+  ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ openboard ];
 }

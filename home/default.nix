@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   primaryUser,
   ...
 }:
@@ -35,6 +36,12 @@
       file = {
         ".hushlogin".text = "";
       };
+    };
+
+    # Copy apps instead of symlinking them, so Spotlight and Launchpad index them.
+    targets.darwin = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+      linkApps.enable = false;
+      copyApps.enable = true;
     };
   };
 }

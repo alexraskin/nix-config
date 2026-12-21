@@ -8,7 +8,7 @@
       "/Applications/WhatsApp.app"
       "/System/Applications/Messages.app"
       "/Applications/1Password.app"
-      "/Users/alex/Applications/Visual Studio Code.app"
+      "/Users/alex/Applications/Home Manager Apps/Visual Studio Code.app"
       "/Applications/Muse.app"
       "/Applications/Rex.app"
       "/System/Applications/Mail.app"

@@ -54,6 +54,10 @@ let
     fast = "networkQuality -v";
 
     rift-restart = "brew services restart rift";
+
+    # Launch the copied app (see targets.darwin.copyApps), not the store path,
+    # so it's the same Dock icon and Launch Services entry.
+    code = ''"$HOME/Applications/Home Manager Apps/Visual Studio Code.app/Contents/Resources/app/bin/code"'';
   };
 in
 {
