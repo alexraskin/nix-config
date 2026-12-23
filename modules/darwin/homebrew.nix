@@ -39,6 +39,7 @@
 
       # media
       "spotify"
+      "plezy"
 
       # fonts
       "font-b612"
