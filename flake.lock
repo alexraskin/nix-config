@@ -20,29 +20,6 @@
         "type": "github"
       }
     },
-    "aws-emulator": {
-      "inputs": {
-        "home-manager": [
-          "home-manager"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797835055,
-        "narHash": "sha256-UYjUiY15rn7OF1Z47Gm+C3/rQNKSqpQz5UEEKh5wcR8=",
-        "owner": "olafkfreund",
-        "repo": "nix-aws-emulator",
-        "rev": "96c96bd914d3edca08febf10586e6ade00ee5a64",
-        "type": "github"
-      },
-      "original": {
-        "owner": "olafkfreund",
-        "repo": "nix-aws-emulator",
-        "type": "github"
-      }
-    },
     "brew-src": {
       "flake": false,
       "locked": {
@@ -270,7 +247,6 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
-        "aws-emulator": "aws-emulator",
         "codex-cli-nix": "codex-cli-nix",
         "darwin": "darwin",
         "figurine-shell": "figurine-shell",
