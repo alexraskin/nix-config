@@ -225,6 +225,7 @@ in
 
     skills = {
       frontend-design = "${anthropicSkills}/skills/frontend-design";
+      security-audit = "${inputs.security-audit-skill}/skills/security-audit";
     }
     // inputs.skills.skills
     // lib.genAttrs [

@@ -35,6 +35,9 @@
     pog.inputs.nixpkgs.follows = "nixpkgs";
 
     skills.url = "github:alexraskin/skills";
+
+    security-audit-skill.url = "github:cloudflare/security-audit-skill";
+    security-audit-skill.flake = false;
   };
 
   outputs =
