@@ -9,5 +9,6 @@
     (import ../../overlays/ssm-session-manager-plugin.nix)
     (import ../../overlays/openboard.nix)
     (import ../../overlays/gitstatus.nix)
+    (import ../../overlays/lldb.nix)
   ];
 }
