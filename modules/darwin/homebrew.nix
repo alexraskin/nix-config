@@ -83,6 +83,7 @@
       "Xcode" = 497799835;
       "Apple Developer" = 640199958;
       "TestFlight" = 899247664;
+      "Bandwidth+" = 490461369;
     };
   };
 }
